@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #ifndef DOCTEST_PARTS_PUBLIC_ASSERT_RESULT
 #define DOCTEST_PARTS_PUBLIC_ASSERT_RESULT
 
@@ -80,27 +82,13 @@ struct DOCTEST_INTERFACE ResultBuilder : public AssertData {
 
     template <int comparison, typename L, typename R>
     DOCTEST_NOINLINE bool binary_assert(const DOCTEST_REF_WRAP(L) lhs, const DOCTEST_REF_WRAP(R) rhs) {
-        m_failed = !RelationalComparator<comparison, L, R>()(lhs, rhs);
-        if (m_failed || getContextOptions()->success) {
-            m_decomp = stringifyBinaryExpr(lhs, ", ", rhs);
-        }
-        return !m_failed;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename L>
     DOCTEST_NOINLINE bool unary_assert(const DOCTEST_REF_WRAP(L) val) {
-        m_failed = !val;
-
-        if (m_at & assertType::is_false) {
-            m_failed = !m_failed;
-        }
-
-        if (m_failed || getContextOptions()->success) {
-            m_decomp = (DOCTEST_STRINGIFY(val));
-        }
-
-        return !m_failed;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     void translateException();
 

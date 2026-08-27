@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #include "doctest/parts/private/prelude.h"
 #include "doctest/parts/private/timer.h"
 
@@ -25,18 +27,16 @@ ticks_t getCurrentTicks() {
 }
 #else  // DOCTEST_PLATFORM_WINDOWS
 ticks_t getCurrentTicks() {
-    timeval t;
-    gettimeofday(&t, nullptr);
-    return static_cast<ticks_t>(t.tv_sec) * 1000000 + static_cast<ticks_t>(t.tv_usec);
+    __builtin_trap() /* STUB: not implemented */;
 }
 #endif // DOCTEST_PLATFORM_WINDOWS
 
 void Timer::start() {
-    m_ticks = getCurrentTicks();
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 unsigned int Timer::getElapsedMicroseconds() const {
-    return static_cast<unsigned int>(getCurrentTicks() - m_ticks);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // unsigned int Timer::getElapsedMilliseconds() const {
@@ -44,7 +44,7 @@ unsigned int Timer::getElapsedMicroseconds() const {
 // }
 
 double Timer::getElapsedSeconds() const {
-    return static_cast<double>(getCurrentTicks() - m_ticks) / 1000000.0;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 } // namespace detail

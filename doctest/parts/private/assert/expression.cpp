@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #include "doctest/parts/private/prelude.h"
 
 DOCTEST_SUPPRESS_PRIVATE_WARNINGS_PUSH
@@ -8,7 +10,9 @@ namespace doctest {
 namespace detail {
 
 ExpressionDecomposer::ExpressionDecomposer(assertType::Enum at)
-    : m_at(at) {}
+    : m_at(at) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 } // namespace detail
 } // namespace doctest

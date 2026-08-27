@@ -39,9 +39,7 @@ DOCTEST_SUPPRESS_PUBLIC_WARNINGS_PUSH
 namespace doctest {
 namespace detail {
 DOCTEST_CLANG_SUPPRESS_WARNING_WITH_PUSH("-Wunused-function")
-static DOCTEST_CONSTEXPR int consume(const int *, int) noexcept {
-    return 0;
-}
+static DOCTEST_CONSTEXPR int consume(const int *, int) noexcept { __builtin_trap() /* STUB: not implemented */; }
 DOCTEST_CLANG_SUPPRESS_WARNING_POP
 } // namespace detail
 } // namespace doctest

@@ -78,3 +78,5 @@ temp
 bazel-*
 user.bazelrc
 *.bazel.lock
+
+compile_commands.json

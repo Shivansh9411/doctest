@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #ifndef DOCTEST_PARTS_PUBLIC_ASSERT_COMPARATOR
 #define DOCTEST_PARTS_PUBLIC_ASSERT_COMPARATOR
 
@@ -72,7 +74,9 @@ enum Enum { eq = 0, ne, gt, lt, ge, le };
 } // namespace binaryAssertComparison
 
 // clang-format off
-template <int, class L, class R>         struct RelationalComparator { bool operator()(const DOCTEST_REF_WRAP(L),     const DOCTEST_REF_WRAP(R)    ) const { return false;        } };
+template <int, class L, class R>         struct RelationalComparator { bool operator()(const DOCTEST_REF_WRAP(L),     const DOCTEST_REF_WRAP(R)    ) const {
+    __builtin_trap() /* STUB: not implemented */;
+} };
 
 #define DOCTEST_BINARY_RELATIONAL_OP(n, op) \
     template <class L, class R> struct RelationalComparator<n, L, R> { bool operator()(const DOCTEST_REF_WRAP(L) lhs, const DOCTEST_REF_WRAP(R) rhs) const { return op(lhs, rhs); } };

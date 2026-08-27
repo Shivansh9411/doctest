@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #ifndef DOCTEST_PARTS_PRIVATE_EXCEPTIONS
 #define DOCTEST_PARTS_PRIVATE_EXCEPTIONS
 
@@ -10,19 +12,7 @@ namespace detail {
 
 template <typename Ex>
 DOCTEST_NORETURN void throw_exception(const Ex &e) {
-#ifndef DOCTEST_CONFIG_NO_EXCEPTIONS
-    throw e;
-#else // DOCTEST_CONFIG_NO_EXCEPTIONS
-#ifdef DOCTEST_CONFIG_HANDLE_EXCEPTION
-    DOCTEST_CONFIG_HANDLE_EXCEPTION(e);
-#else // DOCTEST_CONFIG_HANDLE_EXCEPTION
-#ifndef DOCTEST_CONFIG_NO_INCLUDE_IOSTREAM
-    std::cerr << "doctest will terminate because it needed to throw an exception.\n"
-              << "The message was: " << e.what() << '\n';
-#endif // DOCTEST_CONFIG_NO_INCLUDE_IOSTREAM
-#endif // DOCTEST_CONFIG_HANDLE_EXCEPTION
-    std::terminate();
-#endif // DOCTEST_CONFIG_NO_EXCEPTIONS
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 #ifndef DOCTEST_INTERNAL_ERROR

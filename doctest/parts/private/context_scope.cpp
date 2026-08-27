@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #include "doctest/parts/private/prelude.h"
 #include "doctest/parts/private/context_state.h"
 #include "doctest/parts/private/context_scope.h"
@@ -13,7 +15,7 @@ namespace detail {
 DOCTEST_THREAD_LOCAL std::vector<IContextScope *> g_infoContexts; // for logging with INFO()
 
 ContextScopeBase::ContextScopeBase() {
-    g_infoContexts.push_back(this);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 ContextScopeBase::ContextScopeBase(ContextScopeBase &&other) noexcept {
@@ -31,17 +33,7 @@ DOCTEST_CLANG_SUPPRESS_WARNING_WITH_PUSH("-Wdeprecated-declarations")
 // ContextScope has been destroyed (base class destructors run after derived class destructors).
 // Instead, ContextScope calls this method directly from its destructor.
 void ContextScopeBase::destroy() {
-#if defined(__cpp_lib_uncaught_exceptions) && __cpp_lib_uncaught_exceptions >= 201411L &&                              \
-    (!defined(__MAC_OS_X_VERSION_MIN_REQUIRED) || __MAC_OS_X_VERSION_MIN_REQUIRED >= 101200)
-    if (std::uncaught_exceptions() > 0) {
-#else
-    if (std::uncaught_exception()) {
-#endif
-        std::ostringstream s;
-        this->stringify(&s);
-        g_cs->stringifiedContexts.emplace_back(s.str().c_str());
-    }
-    g_infoContexts.pop_back();
+    __builtin_trap() /* STUB: not implemented */;
 }
 DOCTEST_CLANG_SUPPRESS_WARNING_POP
 DOCTEST_GCC_SUPPRESS_WARNING_POP

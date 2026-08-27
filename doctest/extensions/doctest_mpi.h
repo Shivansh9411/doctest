@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #ifndef DOCTEST_MPI_H
 #define DOCTEST_MPI_H
 
@@ -103,25 +105,11 @@ void mpi_finalize();
 
 template <int nb_procs, class F>
 void execute_mpi_test_case(F func) {
-    auto it = sub_comms_by_size.find(nb_procs);
-    if (it == end(sub_comms_by_size)) {
-        bool was_emplaced = false;
-        std::tie(it, was_emplaced) = sub_comms_by_size.emplace(std::make_pair(nb_procs, mpi_sub_comm(nb_procs)));
-        assert(was_emplaced);
-    }
-    const mpi_sub_comm &sub = it->second;
-    if (sub.comm != MPI_COMM_NULL) {
-        func(sub.rank, nb_procs, sub.comm, std::integral_constant<int, nb_procs>{});
-    };
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 inline bool insufficient_procs(int test_nb_procs) {
-    static const int world_size = mpi_comm_world_size();
-    bool insufficient = test_nb_procs > world_size;
-    if (insufficient) {
-        ++nb_test_cases_skipped_insufficient_procs;
-    }
-    return insufficient;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 } // namespace doctest

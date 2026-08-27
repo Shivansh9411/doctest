@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #ifndef DOCTEST_PARTS_PUBLIC_ASSERT_MESSAGE
 #define DOCTEST_PARTS_PUBLIC_ASSERT_MESSAGE
 
@@ -36,16 +38,15 @@ struct DOCTEST_INTERFACE MessageBuilder : public MessageData {
     DOCTEST_MSVC_SUPPRESS_WARNING_WITH_PUSH(4866)
     template <typename T>
     MessageBuilder &operator,(const T &in) {
-        *m_stream << (DOCTEST_STRINGIFY(in));
-        return *this;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
     DOCTEST_MSVC_SUPPRESS_WARNING_POP
 
     // kept here just for backwards-compatibility - the comma operator should be preferred now
     template <typename T>
     MessageBuilder &operator<<(const T &in) {
-        return this->operator,(in);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     // the `,` operator has the lowest operator precedence - if `<<` is used by the user then
     // the `,` operator will be called last which is not what we want and thus the `*` operator
@@ -53,8 +54,8 @@ struct DOCTEST_INTERFACE MessageBuilder : public MessageData {
     // an operator of the MessageBuilder class is called first before the rest of the parameters
     template <typename T>
     MessageBuilder &operator*(const T &in) {
-        return this->operator,(in);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool log();
     void react();

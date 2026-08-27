@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #include "doctest/parts/private/prelude.h"
 
 DOCTEST_SUPPRESS_PRIVATE_WARNINGS_PUSH
@@ -15,7 +17,9 @@ bool isDebuggerActive() {
 class ErrnoGuard {
 public:
     ErrnoGuard()
-        : m_oldErrno(errno) {}
+        : m_oldErrno(errno) {
+    __builtin_trap() /* STUB: not implemented */;
+}
     ~ErrnoGuard() {
         errno = m_oldErrno;
     }
@@ -26,15 +30,7 @@ private:
 // See the comments in Catch2 for the reasoning behind this implementation:
 // https://github.com/catchorg/Catch2/blob/v2.13.1/include/internal/catch_debugger.cpp#L79-L102
 bool isDebuggerActive() {
-    const ErrnoGuard guard;
-    std::ifstream in("/proc/self/status");
-    for (std::string line; std::getline(in, line);) {
-        static const int PREFIX_LEN = 11;
-        if (line.compare(0, PREFIX_LEN, "TracerPid:\t") == 0) {
-            return line.length() > PREFIX_LEN && line[PREFIX_LEN] != '0';
-        }
-    }
-    return false;
+    __builtin_trap() /* STUB: not implemented */;
 }
 #elif defined(DOCTEST_PLATFORM_MAC)
 // The following function is taken directly from the following technical note:

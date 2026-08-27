@@ -7,26 +7,17 @@ DOCTEST_SUPPRESS_PRIVATE_WARNINGS_PUSH
 namespace doctest {
 namespace detail {
 
-TestSuite &TestSuite::operator*(const char *in) noexcept {
-    m_test_suite = in;
-    return *this;
-}
+TestSuite &TestSuite::operator*(const char *in) noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 // sets the current test suite
-int setTestSuite(const TestSuite &ts) noexcept {
-    doctest_detail_test_suite_ns::getCurrentTestSuite() = ts;
-    return 0;
-}
+int setTestSuite(const TestSuite &ts) noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace detail
 } // namespace doctest
 
 namespace doctest_detail_test_suite_ns {
 // holds the current test suite
-doctest::detail::TestSuite &getCurrentTestSuite() noexcept {
-    static doctest::detail::TestSuite data{};
-    return data;
-}
+doctest::detail::TestSuite &getCurrentTestSuite() noexcept { __builtin_trap() /* STUB: not implemented */; }
 } // namespace doctest_detail_test_suite_ns
 
 #endif // DOCTEST_CONFIG_DISABLE

@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #ifndef DOCTEST_PARTS_PUBLIC_STRING
 #define DOCTEST_PARTS_PUBLIC_STRING
 
@@ -70,9 +72,8 @@ private:
     char *allocate(size_type sz);
 
     bool isOnStack() const noexcept {
-        // NOLINTNEXTLINE(cppcoreguidelines-pro-type-union-access)
-        return (buf[last] & 128) == 0;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     void setOnHeap() noexcept;
     void setLast(size_type in = last) noexcept;
@@ -93,7 +94,9 @@ public:
 
     template <typename T, typename detail::types::enable_if<detail::is_std_string<T>::value, bool>::type = true>
     String(const T &in)
-        : String(in.c_str(), static_cast<size_type>(in.size())) {}
+        : String(in.c_str(), static_cast<size_type>(in.size())) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     String(const String &other);
     String &operator=(const String &other);
@@ -108,17 +111,13 @@ public:
 
     // the only functions I'm willing to leave in the interface - available for inlining
     const char *c_str() const {
-        return const_cast<String *>(this)->c_str(); // NOLINT
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     // NOLINTBEGIN(cppcoreguidelines-pro-type-union-access)
     char *c_str() {
-        if (isOnStack()) {
-            // NOLINTNEXTLINE(cppcoreguidelines-pro-type-reinterpret-cast)
-            return reinterpret_cast<char *>(buf);
-        }
-        return data.ptr;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
     // NOLINTEND(cppcoreguidelines-pro-type-union-access)
 
     size_type size() const;
@@ -226,11 +225,8 @@ template <bool C>
 struct StringMakerBase {
     template <typename T>
     static String convert(const DOCTEST_REF_WRAP(T)) {
-#ifdef DOCTEST_CONFIG_REQUIRE_STRINGIFICATION_FOR_ALL_USED_TYPES
-        static_assert(deferred_false<T>::value, "No stringification detected for type T. See string conversion manual");
-#endif
-        return "{?}";
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 template <typename T, typename Enable = void>
@@ -238,29 +234,25 @@ struct filldata;
 
 template <typename T>
 void filloss(std::ostream *stream, const T &in) {
-    filldata<T>::fill(stream, in);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 template <typename T, size_t N>
-void filloss(std::ostream *stream, const T (&in)[N]) { // NOLINT(*-avoid-c-arrays)
-    // T[N], T(&)[N], T(&&)[N] have same behaviour.
-    // Hence remove reference.
-    filloss<typename types::remove_reference<decltype(in)>::type>(stream, in);
+void filloss(std::ostream *stream, const T (&in)[N]) {
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 template <typename T>
 String toStream(const T &in) {
-    std::ostream *stream = tlssPush();
-    filloss(stream, in);
-    return tlssPop();
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 template <>
 struct StringMakerBase<true> {
     template <typename T>
     static String convert(const DOCTEST_REF_WRAP(T) in) {
-        return toStream(in);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 } // namespace detail
@@ -281,27 +273,19 @@ struct StringMaker
 
 template <typename T>
 String toString() {
-#if DOCTEST_CLANG == 0 && DOCTEST_GCC == 0 && DOCTEST_ICC == 0
-    String ret = __FUNCSIG__; // class doctest::String __cdecl doctest::toString<TYPE>(void)
-    String::size_type beginPos = ret.find('<');
-    return ret.substr(beginPos + 1, ret.size() - beginPos - static_cast<String::size_type>(sizeof(">(void)")));
-#else
-    const String ret = __PRETTY_FUNCTION__; // doctest::String toString() [with T = TYPE]
-    const String::size_type begin = ret.find('=') + 2;
-    return ret.substr(begin, ret.size() - begin - 1);
-#endif // Compiler
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 template <
     typename T,
     typename detail::types::enable_if<!detail::should_stringify_as_underlying_type<T>::value, bool>::type = true>
 String toString(const DOCTEST_REF_WRAP(T) value) {
-    return StringMaker<T>::convert(value);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // NOLINTNEXTLINE(cppcoreguidelines-rvalue-reference-param-not-moved)
 inline String &&toString(String &&in) {
-    return static_cast<String &&>(in);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 #ifdef DOCTEST_CONFIG_TREAT_CHAR_STAR_AS_STRING
@@ -339,20 +323,15 @@ template <
     typename T,
     typename detail::types::enable_if<detail::should_stringify_as_underlying_type<T>::value, bool>::type = true>
 String toString(const DOCTEST_REF_WRAP(T) value) {
-    using UT = typename detail::types::underlying_type<T>::type;
-    return (DOCTEST_STRINGIFY(static_cast<UT>(value)));
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 namespace detail {
 template <typename T, typename Enable>
 struct filldata {
     static void fill(std::ostream *stream, const T &in) {
-#if defined(_MSC_VER) && _MSC_VER <= 1900
-        insert_hack_t<T>::insert(*stream, in);
-#else
-        operator<<(*stream, in);
-#endif // _MSV_VER
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 DOCTEST_MSVC_SUPPRESS_WARNING_WITH_PUSH(4866)
@@ -360,15 +339,8 @@ DOCTEST_MSVC_SUPPRESS_WARNING_WITH_PUSH(4866)
 template <typename T, size_t N>
 struct filldata<T[N]> {
     static void fill(std::ostream *stream, const T (&in)[N]) {
-        *stream << "[";
-        for (size_t i = 0; i < N; i++) {
-            if (i != 0) {
-                *stream << ", ";
-            }
-            *stream << (DOCTEST_STRINGIFY(in[i]));
-        }
-        *stream << "]";
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 // NOLINTEND(*-avoid-c-arrays)
 DOCTEST_MSVC_SUPPRESS_WARNING_POP
@@ -378,8 +350,8 @@ DOCTEST_MSVC_SUPPRESS_WARNING_POP
 template <size_t N>
 struct filldata<const char[N]> {
     static void fill(std::ostream *stream, const char (&in)[N]) {
-        *stream << String(in, in[N - 1] ? N : N - 1);
-    } // NOLINT(clang-analyzer-cplusplus.NewDeleteLeaks)
+    __builtin_trap() /* STUB: not implemented */;
+} // NOLINT(clang-analyzer-cplusplus.NewDeleteLeaks)
 };
 // NOLINTEND(*-avoid-c-arrays)
 
@@ -397,20 +369,8 @@ template <typename T>
 struct filldata<T *> {
     DOCTEST_MSVC_SUPPRESS_WARNING_WITH_PUSH(4180)
     static void fill(std::ostream *stream, const T *in) {
-        DOCTEST_MSVC_SUPPRESS_WARNING_POP
-        DOCTEST_CLANG_SUPPRESS_WARNING_WITH_PUSH("-Wmicrosoft-cast")
-        filldata<const volatile void *>::fill(
-            stream,
-#if DOCTEST_GCC == 0 || DOCTEST_GCC >= DOCTEST_COMPILER(4, 9, 0)
-            // NOLINTNEXTLINE(cppcoreguidelines-pro-type-reinterpret-cast)
-            reinterpret_cast<const volatile void *>(in)
-#else
-            // NOLINTNEXTLINE(cppcoreguidelines-pro-type-reinterpret-cast)
-            *reinterpret_cast<const volatile void *const *>(&in)
-#endif // DOCTEST_GCC
-        );
-        DOCTEST_CLANG_SUPPRESS_WARNING_POP
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 template <typename T>
@@ -418,8 +378,8 @@ struct filldata<
     T,
     typename detail::types::enable_if<!detail::has_insertion_operator<T>::value && detail::is_pair<T>::value>::type> {
     static void fill(std::ostream *stream, const T &in) {
-        *stream << "{" << DOCTEST_STRINGIFY(in.first) << ", " << DOCTEST_STRINGIFY(in.second) << "}";
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 template <typename T>
@@ -428,21 +388,14 @@ struct filldata<
     typename detail::types::enable_if<
         !detail::has_insertion_operator<T>::value && detail::is_container<T>::value>::type> {
     static void fill(std::ostream *stream, const DOCTEST_REF_WRAP(T) in) {
-        *stream << "{";
-        for (auto it = in.begin(); it != in.end(); ++it) {
-            if (it != in.begin()) {
-                *stream << ", ";
-            }
-            *stream << DOCTEST_STRINGIFY(*it);
-        }
-        *stream << "}";
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 #ifndef DOCTEST_CONFIG_DISABLE
 template <typename L, typename R>
 String stringifyBinaryExpr(const DOCTEST_REF_WRAP(L) lhs, const char *op, const DOCTEST_REF_WRAP(R) rhs) {
-    return (DOCTEST_STRINGIFY(lhs)) + op + (DOCTEST_STRINGIFY(rhs));
+    __builtin_trap() /* STUB: not implemented */;
 }
 #endif // DOCTEST_CONFIG_DISABLE
 } // namespace detail

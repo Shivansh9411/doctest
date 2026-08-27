@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 //
 // doctest_util.h - an accompanying extensions header to the main doctest.h header
 //
@@ -25,11 +27,7 @@
 namespace doctest {
 
 inline void applyCommandLine(doctest::Context &ctx, const std::vector<std::string> &args) {
-    auto doctest_args = std::make_unique<const char *[]>(args.size());
-    for (size_t i = 0; i < args.size(); ++i) {
-        doctest_args[i] = args[i].c_str();
-    }
-    ctx.applyCommandLine(args.size(), doctest_args.get());
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 } // namespace doctest

@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #ifndef DOCTEST_PARTS_PRIVATE_ATOMIC
 #define DOCTEST_PARTS_PRIVATE_ATOMIC
 
@@ -47,46 +49,37 @@ class MultiLaneAtomic {
 
 public:
     T operator++() DOCTEST_NOEXCEPT {
-        return fetch_add(1) + 1;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-    T operator++(int) DOCTEST_NOEXCEPT { // NOLINT(cert-dcl21-cpp)
-        return fetch_add(1);
-    }
+    T operator++(int) DOCTEST_NOEXCEPT {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     T fetch_add(T arg, std::memory_order order = std::memory_order_seq_cst) DOCTEST_NOEXCEPT {
-        return myAtomic().fetch_add(arg, order);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     T fetch_sub(T arg, std::memory_order order = std::memory_order_seq_cst) DOCTEST_NOEXCEPT {
-        return myAtomic().fetch_sub(arg, order);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     operator T() const DOCTEST_NOEXCEPT {
-        return load();
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     T load(std::memory_order order = std::memory_order_seq_cst) const DOCTEST_NOEXCEPT {
-        auto result = T();
-        for (const auto &c: m_atomics) {
-            result += c.atomic.load(order);
-        }
-        return result;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     // NOLINTNEXTLINE(cppcoreguidelines-c-copy-assignment-signature, misc-unconventional-assign-operator)
     T operator=(T desired) DOCTEST_NOEXCEPT {
-        store(desired);
-        return desired;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     void store(T desired, std::memory_order order = std::memory_order_seq_cst) DOCTEST_NOEXCEPT {
-        // first value becomes desired", all others become 0.
-        for (auto &c: m_atomics) {
-            c.atomic.store(desired, order);
-            desired = {};
-        }
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 private:
     // Each thread has a different atomic that it operates on. If more than NumLanes threads
@@ -102,11 +95,8 @@ private:
     // 3. This tlsLaneIdx is stored in the thread local data, so it is directly available with
     //    little overhead.
     Atomic<T> &myAtomic() DOCTEST_NOEXCEPT {
-        static Atomic<size_t> laneCounter;
-        DOCTEST_THREAD_LOCAL size_t tlsLaneIdx = laneCounter++ % DOCTEST_MULTI_LANE_ATOMICS_THREAD_LANES;
-
-        return m_atomics[tlsLaneIdx].atomic;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 #endif // DOCTEST_CONFIG_NO_MULTI_LANE_ATOMICS
 

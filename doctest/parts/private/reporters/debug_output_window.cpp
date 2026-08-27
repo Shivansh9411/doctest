@@ -18,7 +18,7 @@ namespace detail {
 DOCTEST_THREAD_LOCAL std::ostringstream DebugOutputWindowReporter::oss;
 
 DebugOutputWindowReporter::DebugOutputWindowReporter(const ContextOptions &co)
-    : ConsoleReporter(co, oss) {}
+    : ConsoleReporter(co, oss) { __builtin_trap() /* STUB: not implemented */; }
 
 #define DOCTEST_DEBUG_OUTPUT_REPORTER_OVERRIDE(func, type, arg)                                                        \
     void DebugOutputWindowReporter::func(type arg) {                                                                   \

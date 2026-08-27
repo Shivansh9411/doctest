@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #ifndef DOCTEST_PARTS_PUBLIC_MATCHERS_IS_NAN
 #define DOCTEST_PARTS_PUBLIC_MATCHERS_IS_NAN
 
@@ -12,11 +14,13 @@ struct DOCTEST_INTERFACE_DECL IsNaN {
     F value;
     bool flipped;
     IsNaN(F f, bool flip = false)
-        : value(f), flipped(flip) {}
+        : value(f), flipped(flip) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     IsNaN<F> operator!() const {
-        return {value, !flipped};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     operator bool() const;
 };

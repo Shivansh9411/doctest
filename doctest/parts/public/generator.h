@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #ifndef DOCTEST_PARTS_PUBLIC_GENERATOR
 #define DOCTEST_PARTS_PUBLIC_GENERATOR
 
@@ -14,9 +16,7 @@ DOCTEST_INTERFACE size_t acquireGeneratorDecisionIndex(size_t count);
 
 template <typename T, typename... Rest>
 T acquireGeneratorValue(T first, Rest... rest) {
-    const T values[] = {first, static_cast<T>(rest)...};
-    const size_t idx = acquireGeneratorDecisionIndex(1 + sizeof...(Rest));
-    return values[idx];
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 } // namespace detail

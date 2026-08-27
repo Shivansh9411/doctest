@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #include "doctest/parts/private/prelude.h"
 #include "doctest/parts/private/signals.h"
 #include "doctest/parts/private/context_state.h"
@@ -159,40 +161,19 @@ static_assert(
 );
 
 void FatalConditionHandler::handleSignal(int sig) {
-    const char *name = "<unknown signal>";
-    for (std::size_t i = 0; i < DOCTEST_COUNTOF(signalDefs); ++i) {
-        const SignalDefs &def = signalDefs[i];
-        if (sig == def.id) {
-            name = def.name;
-            break;
-        }
-    }
-    reset();
-    reportFatal(name);
-    static_cast<void>(raise(sig));
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 void FatalConditionHandler::allocateAltStackMem() {
-    altStackMem = new char[altStackSize];
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 void FatalConditionHandler::freeAltStackMem() {
-    delete[] altStackMem;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 FatalConditionHandler::FatalConditionHandler() {
-    isSet = true;
-    stack_t sigStack;
-    sigStack.ss_sp = altStackMem;
-    sigStack.ss_size = altStackSize;
-    sigStack.ss_flags = 0;
-    sigaltstack(&sigStack, &oldSigStack);
-    struct sigaction sa = {};
-    sa.sa_handler = handleSignal;
-    sa.sa_flags = SA_ONSTACK;
-    for (std::size_t i = 0; i < DOCTEST_COUNTOF(signalDefs); ++i) {
-        sigaction(signalDefs[i].id, &sa, &oldSigActions[i]);
-    }
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 FatalConditionHandler::~FatalConditionHandler() {
@@ -200,15 +181,7 @@ FatalConditionHandler::~FatalConditionHandler() {
 }
 
 void FatalConditionHandler::reset() {
-    if (isSet) {
-        // Set signals back to previous values -- hopefully nobody overwrote them in the meantime
-        for (std::size_t i = 0; i < DOCTEST_COUNTOF(signalDefs); ++i) {
-            sigaction(signalDefs[i].id, &oldSigActions[i], nullptr);
-        }
-        // Return the old stack
-        sigaltstack(&oldSigStack, nullptr);
-        isSet = false;
-    }
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 bool FatalConditionHandler::isSet = false;

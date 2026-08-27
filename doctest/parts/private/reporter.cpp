@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #include "doctest/parts/private/prelude.h"
 #include "doctest/parts/private/reporter.h"
 #include "doctest/parts/private/context_state.h"
@@ -34,40 +36,35 @@ int registerReporter(const char *, int, IReporter *) {
 
 namespace detail {
 reporterMap &getReporters() noexcept {
-    static reporterMap data;
-    return data;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 reporterMap &getListeners() noexcept {
-    static reporterMap data;
-    return data;
+    __builtin_trap() /* STUB: not implemented */;
 }
 } // namespace detail
 
 DOCTEST_DEFINE_INTERFACE(IReporter)
 
 int IReporter::get_num_active_contexts() {
-    return static_cast<int>(detail::g_infoContexts.size());
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 const IContextScope *const *IReporter::get_active_contexts() {
-    return get_num_active_contexts() ? detail::g_infoContexts.data() : nullptr;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 int IReporter::get_num_stringified_contexts() {
-    return static_cast<int>(detail::g_cs->stringifiedContexts.size());
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 const String *IReporter::get_stringified_contexts() {
-    return get_num_stringified_contexts() ? detail::g_cs->stringifiedContexts.data() : nullptr;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 namespace detail {
 void registerReporterImpl(const char *name, int priority, reporterCreatorFunc c, bool isReporter) noexcept {
-    if (isReporter)
-        getReporters().insert(reporterMap::value_type(reporterMap::key_type(priority, name), c));
-    else
-        getListeners().insert(reporterMap::value_type(reporterMap::key_type(priority, name), c));
+    __builtin_trap() /* STUB: not implemented */;
 }
 } // namespace detail
 

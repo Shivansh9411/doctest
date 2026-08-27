@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #ifndef DOCTEST_PARTS_PUBLIC_ASSERT_EXPRESSION
 #define DOCTEST_PARTS_PUBLIC_ASSERT_EXPRESSION
 
@@ -73,27 +75,18 @@ struct Expression_lhs {
 
     // NOLINTNEXTLINE(cppcoreguidelines-rvalue-reference-param-not-moved)
     explicit Expression_lhs(L &&in, assertType::Enum at)
-        : lhs(static_cast<L &&>(in)), m_at(at) {}
+        : lhs(static_cast<L &&>(in)), m_at(at) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     DOCTEST_NOINLINE operator Result() {
-        // this is needed only for MSVC 2015
-        DOCTEST_MSVC_SUPPRESS_WARNING_WITH_PUSH(4800) // 'int': forcing value to bool
-        bool res = static_cast<bool>(lhs);            // NOLINT(bugprone-non-zero-enum-to-bool-conversion)
-        DOCTEST_MSVC_SUPPRESS_WARNING_POP
-        if (m_at & assertType::is_false) {
-            res = !res;
-        }
-
-        if (!res || getContextOptions()->success) {
-            return {res, (DOCTEST_STRINGIFY(lhs))};
-        }
-        return {res};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     /* This is required for user-defined conversions from Expression_lhs to L */
     operator L() const {
-        return lhs;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     // clang-format off
     DOCTEST_DO_BINARY_EXPRESSION_COMPARISON(==, " == ", DOCTEST_CMP_EQ)
@@ -153,16 +146,16 @@ struct DOCTEST_INTERFACE ExpressionDecomposer {
     // https://github.com/catchorg/Catch2/issues/565
     template <typename L>
     Expression_lhs<const L &&>
-    operator<<(const L &&operand) { // bitfields bind to universal ref but not const rvalue ref
-        return Expression_lhs<const L &&>(static_cast<const L &&>(operand), m_at);
-    }
+    operator<<(const L &&operand) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <
         typename L,
         typename types::enable_if<!doctest::detail::types::is_rvalue_reference<L>::value, void>::type * = nullptr>
     Expression_lhs<const L &> operator<<(const L &operand) {
-        return Expression_lhs<const L &>(operand, m_at);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 } // namespace detail

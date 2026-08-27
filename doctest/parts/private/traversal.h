@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #ifndef DOCTEST_PARTS_PRIVATE_TRAVERSAL
 #define DOCTEST_PARTS_PRIVATE_TRAVERSAL
 
@@ -21,8 +23,8 @@ struct DecisionPoint {
 class TraversalState {
 public:
     size_t activeSubcaseDepth() const {
-        return m_activeSubcaseDepth;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     void resetForTestCase();
     void resetForRun();

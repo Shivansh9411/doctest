@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #include "doctest/parts/private/prelude.h"
 
 DOCTEST_SUPPRESS_PRIVATE_WARNINGS_PUSH
@@ -7,7 +9,7 @@ namespace doctest {
 DOCTEST_MSVC_SUPPRESS_WARNING_WITH_PUSH(4738)
 template <typename F>
 IsNaN<F>::operator bool() const {
-    return std::isnan(value) ^ flipped;
+    __builtin_trap() /* STUB: not implemented */;
 }
 DOCTEST_MSVC_SUPPRESS_WARNING_POP
 template struct DOCTEST_INTERFACE_DEF IsNaN<float>;
@@ -16,19 +18,19 @@ template struct DOCTEST_INTERFACE_DEF IsNaN<long double>;
 
 template <typename F>
 String toString(IsNaN<F> in) {
-    return String(in.flipped ? "! " : "") + "IsNaN( " + doctest::toString(in.value) + " )";
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 String toString(IsNaN<float> in) {
-    return toString<float>(in);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 String toString(IsNaN<double> in) {
-    return toString<double>(in);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 String toString(IsNaN<double long> in) {
-    return toString<double long>(in);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 } // namespace doctest

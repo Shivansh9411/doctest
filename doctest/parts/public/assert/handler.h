@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #ifndef DOCTEST_PARTS_PUBLIC_ASSERT_HANDLER
 #define DOCTEST_PARTS_PUBLIC_ASSERT_HANDLER
 
@@ -55,32 +57,13 @@ DOCTEST_NOINLINE bool binary_assert(
     const DOCTEST_REF_WRAP(L) lhs,
     const DOCTEST_REF_WRAP(R) rhs
 ) {
-    const bool failed = !RelationalComparator<comparison, L, R>()(lhs, rhs);
-
-    // ###################################################################################
-    // IF THE DEBUGGER BREAKS HERE - GO 1 LEVEL UP IN THE CALLSTACK FOR THE FAILING ASSERT
-    // THIS IS THE EFFECT OF HAVING 'DOCTEST_CONFIG_SUPER_FAST_ASSERTS' DEFINED
-    // ###################################################################################
-    DOCTEST_ASSERT_OUT_OF_TESTS(stringifyBinaryExpr(lhs, ", ", rhs));
-    DOCTEST_ASSERT_IN_TESTS(stringifyBinaryExpr(lhs, ", ", rhs));
-    return !failed;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 template <typename L>
 DOCTEST_NOINLINE bool
 unary_assert(assertType::Enum at, const char *file, int line, const char *expr, const DOCTEST_REF_WRAP(L) val) {
-    bool failed = !val;
-
-    if (at & assertType::is_false)
-        failed = !failed;
-
-    // ###################################################################################
-    // IF THE DEBUGGER BREAKS HERE - GO 1 LEVEL UP IN THE CALLSTACK FOR THE FAILING ASSERT
-    // THIS IS THE EFFECT OF HAVING 'DOCTEST_CONFIG_SUPER_FAST_ASSERTS' DEFINED
-    // ###################################################################################
-    DOCTEST_ASSERT_OUT_OF_TESTS((DOCTEST_STRINGIFY(val)));
-    DOCTEST_ASSERT_IN_TESTS((DOCTEST_STRINGIFY(val)));
-    return !failed;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 } // namespace detail

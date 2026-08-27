@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #include "doctest/parts/private/prelude.h"
 #include "doctest/parts/private/context_state.h"
 
@@ -9,20 +11,12 @@ namespace doctest {
 namespace detail {
 
 bool checkIfShouldThrow(assertType::Enum at) {
-    if (at & assertType::is_require)
-        return true;
-
-    if ((at & assertType::is_check) && getContextOptions()->abort_after > 0 &&
-        (g_cs->numAssertsFailed + g_cs->numAssertsFailedCurrentTest_atomic) >= getContextOptions()->abort_after)
-        return true;
-
-    return false;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 #ifndef DOCTEST_CONFIG_NO_EXCEPTIONS
 DOCTEST_NORETURN void throwException() {
-    g_cs->shouldLogCurrentException = false;
-    throw TestFailureException(); // NOLINT(hicpp-exception-baseclass)
+    __builtin_trap() /* STUB: not implemented */;
 }
 #else  // DOCTEST_CONFIG_NO_EXCEPTIONS
 void throwException() {}

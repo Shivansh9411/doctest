@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #include "doctest/parts/private/prelude.h"
 #include "doctest/parts/private/context_state.h"
 #include "doctest/parts/private/filters.h"
@@ -8,40 +10,23 @@ DOCTEST_SUPPRESS_PRIVATE_WARNINGS_PUSH
 namespace doctest {
 
 bool SubcaseSignature::operator==(const SubcaseSignature &other) const {
-    return m_line == other.m_line && std::strcmp(m_file, other.m_file) == 0 && m_name == other.m_name;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 bool SubcaseSignature::operator<(const SubcaseSignature &other) const {
-    if (m_line != other.m_line)
-        return m_line < other.m_line;
-    if (std::strcmp(m_file, other.m_file) != 0)
-        return std::strcmp(m_file, other.m_file) < 0;
-    return m_name.compare(other.m_name) < 0;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 #ifndef DOCTEST_CONFIG_DISABLE
 namespace detail {
 
 bool Subcase::checkFilters() {
-    if (g_cs->traversal.activeSubcaseDepth() < static_cast<size_t>(g_cs->subcase_filter_levels)) {
-        if (!matchesAny(m_signature.m_name.c_str(), g_cs->filters[6], true, g_cs->case_sensitive))
-            return true;
-        if (matchesAny(m_signature.m_name.c_str(), g_cs->filters[7], false, g_cs->case_sensitive))
-            return true;
-    }
-    return false;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 Subcase::Subcase(const String &name, const char *file, int line)
     : m_signature({name, file, line}) {
-    if (checkFilters())
-        return;
-
-    if (!g_cs->traversal.tryEnterSubcase(m_signature))
-        return;
-
-    m_entered = true;
-    DOCTEST_ITERATE_THROUGH_REPORTERS(subcase_start, m_signature);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 DOCTEST_MSVC_SUPPRESS_WARNING_WITH_PUSH(4996) // std::uncaught_exception is deprecated in C++17
@@ -78,7 +63,7 @@ DOCTEST_GCC_SUPPRESS_WARNING_POP
 DOCTEST_MSVC_SUPPRESS_WARNING_POP
 
 Subcase::operator bool() const {
-    return m_entered;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 } // namespace detail

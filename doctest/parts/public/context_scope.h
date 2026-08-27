@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #ifndef DOCTEST_PARTS_PUBLIC_CONTEXT_SCOPE
 #define DOCTEST_PARTS_PUBLIC_CONTEXT_SCOPE
 
@@ -40,11 +42,15 @@ class ContextScope : public ContextScopeBase {
 
 public:
     explicit ContextScope(const L &lambda)
-        : lambda_(lambda) {}
+        : lambda_(lambda) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     // NOLINTNEXTLINE(cppcoreguidelines-rvalue-reference-param-not-moved)
     explicit ContextScope(L &&lambda)
-        : lambda_(static_cast<L &&>(lambda)) {}
+        : lambda_(static_cast<L &&>(lambda)) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     ContextScope(const ContextScope &) = delete;
     ContextScope(ContextScope &&) noexcept = default;
@@ -53,8 +59,8 @@ public:
     ContextScope &operator=(ContextScope &&) = delete;
 
     void stringify(std::ostream *s) const override {
-        lambda_(s);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     ~ContextScope() override {
         if (need_to_destroy) {
@@ -65,7 +71,7 @@ public:
 
 template <typename L>
 ContextScope<L> MakeContextScope(const L &lambda) {
-    return ContextScope<L>(lambda);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 } // namespace detail

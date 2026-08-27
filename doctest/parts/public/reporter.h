@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #ifndef DOCTEST_PARTS_PUBLIC_REPORTER
 #define DOCTEST_PARTS_PUBLIC_REPORTER
 
@@ -115,14 +117,13 @@ registerReporterImpl(const char *name, int prio, reporterCreatorFunc c, bool isR
 
 template <typename Reporter>
 IReporter *reporterCreator(const ContextOptions &o) {
-    return new Reporter(o);
+    __builtin_trap() /* STUB: not implemented */;
 }
 } // namespace detail
 
 template <typename Reporter>
 int registerReporter(const char *name, int priority, bool isReporter) noexcept {
-    detail::registerReporterImpl(name, priority, detail::reporterCreator<Reporter>, isReporter);
-    return 0;
+    __builtin_trap() /* STUB: not implemented */;
 }
 } // namespace doctest
 

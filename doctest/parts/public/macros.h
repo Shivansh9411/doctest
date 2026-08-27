@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #ifndef DOCTEST_PARTS_PUBLIC_MACROS
 #define DOCTEST_PARTS_PUBLIC_MACROS
 
@@ -10,7 +12,7 @@ namespace doctest {
 namespace detail {
 template <typename T>
 int instantiationHelper(const T &) noexcept {
-    return 0;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 } // namespace detail

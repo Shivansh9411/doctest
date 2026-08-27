@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #include "doctest/parts/private/prelude.h"
 #include "doctest/parts/private/context_state.h"
 
@@ -27,10 +29,7 @@ AssertData::AssertData(
       m_threw_as(false),
       m_exception_type(exception_type),
       m_exception_string(exception_string) {
-#if DOCTEST_MSVC
-    if (m_expr[0] == ' ') // this happens when variadic macros are disabled under MSVC
-        ++m_expr;
-#endif // MSVC
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 } // namespace doctest

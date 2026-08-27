@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #ifndef DOCTEST_PARTS_PUBLIC_ASSERT_DATA
 #define DOCTEST_PARTS_PUBLIC_ASSERT_DATA
 
@@ -37,22 +39,26 @@ struct DOCTEST_INTERFACE AssertData {
 
     public:
         StringContains(const String &str)
-            : content(str), isContains(false) {}
+            : content(str), isContains(false) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         StringContains(Contains cntn)
-            : content(static_cast<Contains &&>(cntn)), isContains(true) {}
+            : content(static_cast<Contains &&>(cntn)), isContains(true) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         bool check(const String &str) {
-            return isContains ? (content == str) : (content.string == str);
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         operator const String &() const {
-            return content.string;
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         const char *c_str() const {
-            return content.string.c_str();
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
     } m_exception_string;
 
     AssertData(

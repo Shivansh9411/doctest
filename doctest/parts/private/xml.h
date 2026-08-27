@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #ifndef DOCTEST_PARTS_PRIVATE_XML
 #define DOCTEST_PARTS_PRIVATE_XML
 
@@ -47,9 +49,8 @@ namespace detail {
 
             template<typename T>
             ScopedElement& writeAttribute( std::string const& name, T const& attribute ) {
-                m_writer->writeAttribute( name, attribute );
-                return *this;
-            }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         private:
             mutable XmlWriter* m_writer = nullptr;
@@ -79,10 +80,8 @@ namespace detail {
 
         template<typename T>
         XmlWriter& writeAttribute( std::string const& name, T const& attribute ) {
-        std::stringstream rss;
-            rss << attribute;
-            return writeAttribute( name, rss.str() );
-        }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
         XmlWriter& writeText( std::string const& text, bool indent = true );
 
